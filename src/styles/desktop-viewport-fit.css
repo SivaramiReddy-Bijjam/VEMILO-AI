@@ -1,0 +1,63 @@
+/* Final desktop-only viewport fit. Keep narrow devices and long forms scrollable. */
+@media (min-width: 1151px) {
+  html, body, #root { margin: 0; min-height: 100%; }
+  .vemilo-landing {
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    display: flex;
+    flex-direction: column;
+  }
+  .vemilo-header { flex: 0 0 auto; padding: 8px 22px 2px !important; gap: 5px !important; }
+  .vemilo-brand .vemilo-logo { flex-shrink: 0; }
+  .vemilo-content {
+    box-sizing: border-box;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    width: min(100%, 1700px) !important;
+    margin: 0 auto !important;
+    padding: 4px clamp(32px, 3vw, 58px) 6px !important;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr) minmax(0, .84fr) !important;
+    gap: clamp(16px, 2vw, 32px) !important;
+    align-items: center;
+  }
+  .vemilo-mascot-zone { min-width: 0; min-height: 0 !important; max-height: 100% !important; height: 100% !important; justify-content: flex-end; overflow: visible; }
+  .vemilo-characters { max-width: 100%; max-height: min(46dvh, 480px) !important; }
+  .vemilo-mascot-zone .vemilo-mascot-butterfly { margin-bottom: 5px !important; }
+  .vemilo-dialogue { margin-bottom: 5px !important; }
+  .vemilo-guide-switch { max-width: 100%; }
+  .vemilo-auth { min-width: 0; max-height: 100%; }
+  .vemilo-auth .login { padding: clamp(12px, 1.15vw, 20px) !important; border-radius: 28px; }
+  .vemilo-auth .login__fields { gap: 7px !important; }
+  .vemilo-auth .field__box { height: 45px !important; }
+  .vemilo-auth .btn-primary { height: 48px !important; }
+  .vemilo-auth .portal-switch button { min-height: 43px !important; }
+  .vemilo-auth .login__title { font-size: clamp(25px, 2.2vw, 34px); }
+  .vemilo-features { min-width: 0; gap: 9px; }
+  .vemilo-footer { flex: 0 0 auto; padding: 3px 12px 6px !important; margin: 0 !important; }
+  /* Sign-up has extra fields; do not hide the submit button or footer. */
+  .vemilo-landing:has(.login input[autocomplete="new-password"]) {
+    height: auto !important;
+    min-height: 100dvh !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
+  .vemilo-landing:has(.login input[autocomplete="new-password"]) .vemilo-content { flex: 1 0 auto !important; }
+}
+@media (min-width: 1151px) and (max-height: 900px) {
+  .vemilo-header { zoom: .88; }
+  .vemilo-content { zoom: .88; }
+  .vemilo-footer { font-size: 10px; }
+}
+@media (min-width: 1151px) and (max-height: 760px) {
+  .vemilo-header { zoom: .78; }
+  .vemilo-content { zoom: .76; }
+  .vemilo-auth .login__fields { gap: 5px !important; }
+  .vemilo-mascot-zone .vemilo-mascot-butterfly { width: 90px !important; height: 80px !important; }
+}
+@media (min-width: 1151px) and (max-height: 610px) {
+  /* Extremely short windows need scrolling rather than inaccessible controls. */
+  .vemilo-landing { height: auto !important; min-height: 100dvh !important; overflow-y: visible !important; }
+  .vemilo-content { flex: 1 0 auto !important; }
+}

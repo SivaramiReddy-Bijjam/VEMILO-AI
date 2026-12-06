@@ -1,0 +1,67 @@
+/* Last loaded: reliable flow layout. Do not clip the sign-up form or footer. */
+html,body,#root { width:100%; min-width:0; min-height:100%; margin:0; }
+.vemilo-landing { box-sizing:border-box; min-height:100svh; height:auto!important; overflow-x:clip; overflow-y:visible!important; }
+.vemilo-header { position:relative; flex:0 0 auto; }
+.vemilo-content { width:min(100%,1600px); flex:1 0 auto; height:auto!important; min-height:0!important; margin-inline:auto; align-items:center; padding-bottom:22px!important; }
+.vemilo-auth { position:relative; z-index:2; min-width:0; }
+.vemilo-auth .login { box-sizing:border-box; }
+.vemilo-footer { flex:0 0 auto; position:relative!important; margin-top:auto; z-index:1; }
+.vemilo-navigation { position:static!important; transform:none!important; width:auto!important; max-width:100%; flex-wrap:wrap; }
+.vemilo-language-picker { display:flex; justify-content:center; align-items:center; gap:8px; color:#312366; font-size:12px; font-weight:700; }
+.vemilo-language-picker select { max-width:150px; min-height:35px; padding:6px 10px; background:#ffffffdb; border:1px solid #ffffff; border-radius:18px; color:#32235f; font:inherit; cursor:pointer; }
+.vemilo-dialogue { max-width:min(260px,88%); overflow-wrap:anywhere; }
+/* Welcome remains visible until the visitor chooses to enter. */
+.intro-phase--walking .vemilo-auth { opacity:1!important; transform:none!important; pointer-events:auto!important; }
+.intro-phase--bringing .vemilo-auth { animation:none!important; opacity:1!important; transform:none!important; }
+.intro-phase--walking .vemilo-characters { animation-duration:1.45s!important; }
+.vemilo-handhold { display:none!important; } /* Avoid implying actual hand contact from static assets. */
+@media (min-width:1151px) {
+ .vemilo-landing { min-height:100svh; }
+ .vemilo-header { padding-top:12px; }
+ .vemilo-content { padding-top:12px!important; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,.78fr); }
+ .vemilo-mascot-zone { min-height:0!important; max-height:none!important; height:auto!important; }
+ .vemilo-characters { max-height:min(54vh,520px)!important; }
+ .vemilo-auth .login { padding:clamp(16px,1.7vw,28px); }
+}
+@media (max-width:1150px) {
+ .vemilo-content { grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:16px; }
+ .vemilo-features { grid-column:1/-1; }
+ .vemilo-mascot-zone { min-height:0; height:auto; }
+}
+@media (max-width:720px) {
+ .vemilo-header { gap:9px; padding:14px 12px; }
+ .vemilo-content { display:flex; flex-direction:column; padding:8px 12px 20px!important; }
+ .vemilo-mascot-zone { order:1; height:clamp(230px,56vw,320px); width:100%; max-width:430px; }
+ .vemilo-auth { order:2; width:100%; }
+ .vemilo-features { order:3; width:100%; }
+ .vemilo-navigation { justify-content:center; }
+ .vemilo-navigation button { white-space:normal; }
+ .vemilo-guide-switch { max-width:100%; flex-wrap:wrap; }
+ .vemilo-dialogue { max-width:160px; }
+}
+@media(max-width:380px) { .vemilo-brand h1{font-size:22px;} .vemilo-navigation button{font-size:11px;padding:7px 9px;} .vemilo-auth .login{padding:14px;} .vemilo-guide-switch button{padding:6px 7px;} }
+@media(prefers-reduced-motion:reduce){.intro-phase--walking .vemilo-characters{animation:none!important;}}
+
+/* Visitor experience fixes: keep all content in normal flow. */
+html, body, #root { min-height:100%; }
+.vemilo-landing { min-height:100svh; }
+.vemilo-content { flex:0 1 auto; margin-block:auto; }
+.vemilo-entry { width:min(100%,620px); padding:clamp(24px,3vw,48px); border:2px solid #ffffffc9; border-radius:32px; background:#ffffffb9; box-shadow:0 20px 55px #55439425; text-align:center; }
+.vemilo-entry h2 { margin:0 0 12px; font-size:clamp(26px,3vw,42px); color:#20164b; }
+.vemilo-entry p { margin:0 0 24px; line-height:1.5; }
+.vemilo-enter-button { cursor:pointer; border:0; border-radius:18px; background:linear-gradient(110deg,#845bff,#5830d2); color:white; font:inherit; font-weight:750; padding:16px 28px; width:100%; }
+.vemilo-enter-button:focus-visible { outline:3px solid #25116e; outline-offset:3px; }
+.vemilo-scan-symbol svg { color:#7044e9; filter:drop-shadow(0 0 12px #79f5ff); animation:vemiloFloat 4s ease-in-out infinite; }
+@media(min-width:1151px) { .vemilo-content { padding-top:12px!important; padding-bottom:12px!important; } .vemilo-footer { margin-top:0; } }
+@media(max-width:720px) {
+ .vemilo-content { gap:18px; margin-block:0; padding:12px 14px 22px!important; }
+ .vemilo-mascot-zone { height:auto!important; min-height:0!important; max-width:440px; display:flex; flex-direction:column; gap:8px; align-items:center; justify-content:flex-start; }
+ .vemilo-dialogue { position:relative!important; inset:auto!important; align-self:flex-end; max-width:55%; margin:0 8px -12px 0; font-size:12px; }
+ .vemilo-characters { width:100%; height:220px; flex:none; max-height:220px; align-items:flex-end; }
+ .vemilo-character { min-width:0; }
+ .vemilo-guide-switch { position:relative!important; inset:auto!important; transform:none!important; margin:0 auto!important; justify-content:center; width:max-content; max-width:100%; flex-wrap:wrap; }
+ .vemilo-auth { width:100%; max-width:520px; }
+ .vemilo-features { width:100%; align-self:stretch; }
+ .vemilo-footer { margin-top:0; }
+}
+@media(max-width:380px) { .vemilo-characters { height:190px; max-height:190px; } .vemilo-dialogue { max-width:60%; } }

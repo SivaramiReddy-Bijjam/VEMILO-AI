@@ -1,0 +1,38 @@
+/* Final, scoped viewport correction. Do not force a fixed-height page: smaller screens must scroll. */
+html, body, #root { margin: 0; width: 100%; min-height: 100%; }
+body { overflow-x: clip; }
+.vemilo-landing {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100svh;
+  height: auto !important;
+  overflow: clip !important;
+  display: flex;
+  flex-direction: column;
+}
+/* Decorative arcs stay inside the landing surface and cannot enlarge the page. */
+.vemilo-landing::before, .vemilo-landing::after {
+  pointer-events: none;
+  max-width: none;
+}
+.vemilo-landing::after { bottom: 0 !important; }
+.vemilo-content { min-height: 0; height: auto !important; flex: 1 0 auto; }
+.vemilo-footer { flex: 0 0 auto; margin-top: 0 !important; }
+/* Flying decoration must never obscure login fields or prevent clicks. */
+.vemilo-butterfly-flight { z-index: 1 !important; pointer-events: none !important; }
+.vemilo-auth { position: relative; z-index: 3 !important; }
+.vemilo-header { z-index: 4; }
+.vemilo-features { position: relative; z-index: 2; }
+.vemilo-scan-symbol .vemilo-butterfly-symbol { width: 76px; height: 76px; }
+@media (min-width: 1151px) {
+  .vemilo-landing { min-height: 100svh; height: auto !important; }
+  .vemilo-content { flex: 1 0 auto; padding-bottom: 10px !important; }
+}
+@media (max-width: 1150px) {
+  .vemilo-content { flex: 1 0 auto; }
+}
+@media (max-width: 720px) {
+  .vemilo-landing { min-height: 100svh; height: auto !important; }
+  .vemilo-content { flex-direction: column; }
+  .vemilo-butterfly-flight { width: 44px; height: 44px; }
+}

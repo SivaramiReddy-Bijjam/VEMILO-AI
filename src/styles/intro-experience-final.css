@@ -1,0 +1,54 @@
+/* Reference-inspired sequence. No full-page fixed positioning: content remains accessible. */
+html, body, #root { margin:0; min-height:100%; width:100%; }
+body { overflow-x:hidden; }
+.vemilo-landing { min-height:100dvh; height:auto!important; overflow-x:clip!important; overflow-y:visible!important; }
+.vemilo-content { flex:1 0 auto; margin:0 auto!important; min-height:0; box-sizing:border-box; }
+.vemilo-footer { margin-top:0!important; }
+/* Form is present but invisible until the mascots return with it. */
+.intro-phase--walking .vemilo-auth,
+.intro-phase--announcing .vemilo-auth,
+.intro-phase--fetching .vemilo-auth { opacity:0!important; visibility:hidden; transform:translateX(55%) scale(.92)!important; pointer-events:none!important; animation:none!important; }
+.intro-phase--bringing .vemilo-auth { visibility:visible; animation:vemiloCardArrival 2.35s cubic-bezier(.2,.7,.2,1) both!important; pointer-events:none!important; }
+.intro-phase--ready .vemilo-auth { opacity:1!important; visibility:visible; transform:none!important; pointer-events:auto!important; animation:none!important; }
+@keyframes vemiloCardArrival { 0% { opacity:0;transform:translateX(58%) scale(.9); } 30% { opacity:1; } 82% { transform:translateX(-2%) scale(1.01); } 100% {opacity:1;transform:none;} }
+/* Both characters travel together to fetch the card, then return. */
+.intro-phase--walking .vemilo-characters { animation:vemiloEnter 1.7s ease-out both!important; }
+.intro-phase--announcing .vemilo-characters { animation:none!important; }
+.intro-phase--fetching .vemilo-characters { animation:vemiloFetch 1.4s ease-in both!important; }
+.intro-phase--bringing .vemilo-characters { animation:vemiloReturn 2.35s ease-out both!important; }
+.intro-phase--ready .vemilo-characters { animation:none!important; }
+@keyframes vemiloEnter { from {opacity:0;transform:translateX(-38%)} to {opacity:1;transform:none} }
+@keyframes vemiloFetch { from {transform:translateX(0)} to {transform:translateX(35%)} }
+@keyframes vemiloReturn { from {transform:translateX(35%)} to {transform:none} }
+.vemilo-dialogue { min-height:3em; }
+.vemilo-scan-symbol svg { animation:vemiloLeafHover 3s ease-in-out infinite!important; }
+@keyframes vemiloLeafHover { 0%,100% {transform:translateY(0) rotate(-8deg)} 50% {transform:translateY(-9px) rotate(8deg)} }
+@media(min-width:1151px) {
+  .vemilo-header { padding-top:12px; gap:7px; }
+  .vemilo-content { padding-top:14px!important; padding-bottom:10px!important; align-items:center; }
+  .vemilo-mascot-zone { height:auto!important; min-height:0!important; }
+  .vemilo-characters { max-height:min(49dvh,480px)!important; }
+  .vemilo-scan-symbol { height:125px; }
+  .vemilo-feature { padding:12px 15px; }
+}
+@media(max-width:720px) {
+  .vemilo-landing { min-height:100dvh; }
+  .vemilo-header { padding:12px 12px 5px; }
+  .vemilo-content { display:flex!important; flex-direction:column; align-items:stretch; gap:15px!important; padding:12px 12px 22px!important; }
+  .vemilo-mascot-zone { order:1; width:100%; height:auto!important; max-width:480px; min-height:0!important; align-self:center; gap:9px; display:flex; flex-direction:column; justify-content:flex-start; }
+  .vemilo-dialogue { position:relative!important; inset:auto!important; align-self:center; max-width:min(275px,85%); margin:0!important; padding:9px 15px; font-size:12px; }
+  .vemilo-characters { height:clamp(190px,53vw,260px)!important; max-height:none!important; flex:none; width:100%; }
+  .vemilo-guide-switch { position:relative!important; inset:auto!important; transform:none!important; margin:0 auto!important; flex-wrap:wrap; justify-content:center; max-width:100%; }
+  .vemilo-auth { order:2; width:100%; max-width:520px; align-self:center; }
+  .vemilo-features { order:3; width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .vemilo-feature { min-width:0; overflow-wrap:anywhere; }
+  .vemilo-footer { padding:12px; }
+  @keyframes vemiloFetch { from {transform:translateX(0)} to {transform:translateX(18%)} }
+  @keyframes vemiloReturn { from {transform:translateX(18%)} to {transform:none} }
+  @keyframes vemiloCardArrival { from {opacity:0;transform:translateY(45px) scale(.95)} to {opacity:1;transform:none} }
+}
+@media(max-width:370px) { .vemilo-features {grid-template-columns:1fr;} }
+@media(prefers-reduced-motion:reduce) {
+  .vemilo-characters,.vemilo-auth,.vemilo-scan-symbol svg { animation:none!important; }
+  .intro-phase--ready .vemilo-auth {visibility:visible!important;opacity:1!important;}
+}

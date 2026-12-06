@@ -1,0 +1,64 @@
+.toy { width: var(--toy-size, 120px); aspect-ratio: 140 / 200; display: block; transform-origin: 50% 100%; }
+.toy svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.toy-shadow { fill: rgba(60, 50, 120, .16); transform-origin: 70px 190px; }
+.leg-l { transform-origin: 59px 140px; } .leg-r { transform-origin: 81px 140px; }
+.arm-l { transform-origin: 41.5px 100px; } .arm-r { transform-origin: 98.5px 100px; }
+.toy-all { transform-origin: 70px 190px; animation: breathe 3s ease-in-out infinite; }
+.eye-l { transform-origin: 56px 62px; } .eye-r { transform-origin: 84px 62px; }
+.eye { animation: blink 4.2s infinite; }
+.leg, .arm { transition: transform .35s ease; }
+.mouth-effort, .brow { opacity: 0; }
+.heart-sign { opacity: 0; transform: scale(0); transform-origin: 70px 122px; }
+
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
+@keyframes breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.015); } }
+@keyframes swing { 0%, 100% { transform: rotate(var(--lamp)); } 50% { transform: rotate(calc(var(--lamp) * -1)); } }
+@keyframes aswing { 0%, 100% { transform: rotate(var(--aamp)); } 50% { transform: rotate(calc(var(--aamp) * -1)); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes runbob { 0%, 100% { transform: translateY(0) rotate(8deg); } 50% { transform: translateY(-7px) rotate(8deg); } }
+
+.toy--walk, .toy--run { --lamp: 26deg; --aamp: 22deg; --spd: .7s; }
+.toy--run { --lamp: 48deg; --aamp: 55deg; --spd: .36s; }
+:is(.toy--walk, .toy--run) .leg-l { animation: swing var(--spd) ease-in-out infinite; }
+:is(.toy--walk, .toy--run) .leg-r { animation: swing var(--spd) ease-in-out infinite; animation-delay: calc(var(--spd) / -2); }
+:is(.toy--walk, .toy--run) .arm-l { animation: aswing var(--spd) ease-in-out infinite; animation-delay: calc(var(--spd) / -2); }
+:is(.toy--walk, .toy--run) .arm-r { animation: aswing var(--spd) ease-in-out infinite; }
+.toy--walk .toy-all { animation: bob calc(var(--spd) / 2) ease-in-out infinite; }
+.toy--run .toy-all { animation: runbob calc(var(--spd) / 2) ease-in-out infinite; }
+.toy--run .mouth-smile { opacity: 0; } .toy--run .mouth-effort { opacity: 1; }
+
+.toy--wave .arm-l { transform: rotate(6deg); }
+.toy--wave .arm-r { animation: wave .55s ease-in-out infinite; }
+@keyframes wave { 0%, 100% { transform: rotate(-135deg); } 50% { transform: rotate(-168deg); } }
+
+.toy--drag { --lamp: 18deg; }
+.toy--drag .toy-all { animation: none; transform: rotate(9deg); }
+.toy--drag .leg-l { animation: swing .9s ease-in-out infinite; }
+.toy--drag .leg-r { animation: swing .9s ease-in-out infinite; animation-delay: -.45s; }
+.toy--drag .arm-l { animation: tugL .9s ease-in-out infinite; }
+.toy--drag .arm-r { animation: tugR .9s ease-in-out infinite; }
+@keyframes tugL { 0%, 100% { transform: rotate(72deg); } 50% { transform: rotate(84deg); } }
+@keyframes tugR { 0%, 100% { transform: rotate(102deg); } 50% { transform: rotate(112deg); } }
+.toy--drag .mouth-smile { opacity: 0; } .toy--drag .mouth-effort, .toy--drag .brow { opacity: 1; }
+
+.toy--wipe .arm-r { animation: wipe .6s ease-in-out infinite; }
+@keyframes wipe { 0%, 100% { transform: rotate(150deg); } 50% { transform: rotate(170deg); } }
+
+.toy--heart .arm-l { transform: rotate(-45deg); }
+.toy--heart .arm-r { transform: rotate(45deg); }
+.toy--heart .heart-sign { opacity: 1; animation: pop .9s ease-in-out infinite; }
+@keyframes pop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
+
+.toy--think .arm-r { transform: rotate(140deg); }
+.toy--point .arm-r { transform: rotate(-95deg); }
+
+:is(.toy--jump, .toy--celebrate) .toy-all { animation: jump .7s ease-in-out infinite; }
+:is(.toy--jump, .toy--celebrate) .toy-shadow { animation: shadowJump .7s ease-in-out infinite; }
+:is(.toy--jump, .toy--celebrate) .arm-l { transform: rotate(155deg); }
+:is(.toy--jump, .toy--celebrate) .arm-r { transform: rotate(-155deg); }
+@keyframes jump { 0%, 100% { transform: translateY(0) scaleY(.97); } 45% { transform: translateY(-26px) scaleY(1.03); } }
+@keyframes shadowJump { 0%, 100% { transform: scale(1); opacity: 1; } 45% { transform: scale(.7); opacity: .6; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

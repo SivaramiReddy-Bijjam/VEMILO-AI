@@ -1,0 +1,57 @@
+/* Responsive experience: portrait phones, tablets, landscape, laptops and large displays. */
+.intro { min-height: 100svh; isolation:isolate; overflow-x:clip; }
+.intro-feature-list { pointer-events:none; }
+.stage-card__inner { overscroll-behavior:contain; scrollbar-width:thin; }
+.boy { transition:left var(--dur, 0s) var(--ease,ease); }
+.foot-glow { position:absolute; bottom:-9px; width:38px; height:12px; border-radius:50%; z-index:-1; pointer-events:none; opacity:0; background:radial-gradient(ellipse,#fff 0%,#8bf4ff 28%,#a978ff 58%,transparent 78%); box-shadow:0 0 13px 5px #b788ff99,0 0 26px 9px #73dbff66; }
+.foot-glow--left { left:21px; }
+.foot-glow--right { right:21px; background:radial-gradient(ellipse,#fff 0%,#ffc0e9 30%,#a47bff 60%,transparent 78%); }
+.boy--walk .foot-glow--left,.boy--run .foot-glow--left,.boy--drag .foot-glow--left { animation:zy-footstep .62s ease-in-out infinite; }
+.boy--walk .foot-glow--right,.boy--run .foot-glow--right,.boy--drag .foot-glow--right { animation:zy-footstep .62s ease-in-out -.31s infinite; }
+.boy--run .foot-glow { animation-duration:.38s; }
+@keyframes zy-footstep { 0%,100%{opacity:0;transform:scale(.5)} 35%{opacity:1;transform:scale(1.4)} 75%{opacity:.15;transform:scale(1.85)} }
+.intro-mascot-choice { z-index:8; }
+@media (min-width:1500px) { .intro { --card-w:min(510px,34vw); } .intro-feature-list{right:4vw;width:20vw} }
+@media (min-width:721px) and (max-width:1199px) {
+  .intro { --card-w:min(480px,55vw); --gap:calc(var(--card-w)/2 + 110px); }
+  .brand { left:50%;transform:translateX(-50%); }
+  .stage-card { top:55%; }
+  .boy { bottom:5vh; }
+  .intro-feature-list {display:none}
+}
+@media (max-width:720px) {
+  .intro { --card-w:min(440px,calc(100vw - 28px)); --gap:calc(var(--card-w)/2 + 36px); --boy-bottom:0px; min-height:100svh; overflow-y:auto; }
+  .brand {left:14px;top:12px;transform:none;max-width:calc(100% - 120px);white-space:normal}
+  .brand__name {font-size:clamp(17px,4.5vw,23px)}
+  .brand__tag {display:block;font-size:clamp(9px,2.4vw,12px)}
+  .intro-mascot-choice {top:82px;right:12px;left:auto;}
+  .stage-card {top:calc(50% + 28px);width:var(--card-w)}
+  .stage-card__inner {max-height:min(68svh,690px);border-radius:24px}
+  .boy {bottom:4px;transform:translateX(-50%) scale(.52);transform-origin:bottom center;}
+  .bubble {max-width:180px;font-size:12px;bottom:115px}
+  .intro-feature-list {display:none}
+  .skip-btn {top:95px;left:14px;right:auto}
+  .foot-glow {bottom:-9px}
+}
+@media (max-width:420px) {
+  .intro {--card-w:calc(100vw - 20px)}
+  .stage-card {top:calc(49% + 25px)}
+  .stage-card__inner {max-height:68svh}
+  .boy {transform:translateX(-50%) scale(.4)}
+}
+@media (max-height:620px) and (min-width:721px) {
+  .brand {top:5px;transform:translateX(-50%) scale(.78);transform-origin:top center}
+  .stage-card {top:55%}
+  .stage-card__inner {max-height:82vh}
+  .boy {transform:translateX(-50%) scale(.7);bottom:0}
+}
+@media (orientation:landscape) and (max-height:550px) and (max-width:950px) {
+  .intro {min-height:580px;overflow-y:auto}
+  .stage-card {top:330px}
+  .stage-card__inner {max-height:440px}
+  .boy {bottom:10px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .foot-glow {animation:none!important;opacity:.35!important}
+  .boy {transition:none!important}
+}

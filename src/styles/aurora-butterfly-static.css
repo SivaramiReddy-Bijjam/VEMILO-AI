@@ -1,0 +1,40 @@
+/* Static reference layout: no roaming or fluttering butterfly. */
+.vemilo-landing .vemilo-butterfly-flight {
+  position: absolute !important;
+  top: clamp(80px, 10vh, 145px) !important;
+  left: clamp(12px, 10vw, 190px) !important;
+  width: clamp(105px, 12vw, 180px) !important;
+  height: clamp(105px, 12vw, 180px) !important;
+  transform: none !important;
+  animation: none !important;
+  will-change: auto !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+.vemilo-butterfly-flight .vemilo-flying-butterfly {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  transform: none !important;
+  animation: none !important;
+}
+.vemilo-scan-symbol .vemilo-butterfly-symbol {
+  display: block !important;
+  width: 88% !important;
+  height: 88% !important;
+  object-fit: contain !important;
+  transform: none !important;
+  animation: none !important;
+}
+.vemilo-flight-spark { display: none !important; }
+@media (max-width: 1150px) {
+  .vemilo-landing .vemilo-butterfly-flight { top: 115px !important; left: 4% !important; width: 90px !important; height: 90px !important; }
+}
+@media (max-width: 720px) {
+  .vemilo-landing .vemilo-butterfly-flight { top: 125px !important; left: 3% !important; width: 55px !important; height: 55px !important; opacity: .85; }
+  .vemilo-scan-symbol .vemilo-butterfly-symbol { width: 85% !important; height: 85% !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vemilo-landing .vemilo-butterfly-flight { display: block !important; }
+}

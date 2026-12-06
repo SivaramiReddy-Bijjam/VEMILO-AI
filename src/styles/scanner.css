@@ -1,0 +1,25 @@
+.viewfinder { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden; background: #14132b; }
+.viewfinder video, .viewfinder img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.frame { position: absolute; inset: 12%; pointer-events: none; }
+.c { position: absolute; width: 34px; height: 34px; border: 4px solid #8ecbff; filter: drop-shadow(0 0 8px #8ecbff); }
+.c--tl { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 14px; }
+.c--tr { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 14px; }
+.c--bl { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 14px; }
+.c--br { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 14px; }
+.frame__line { position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, #b9a8ff, #8ecbff, transparent); box-shadow: 0 0 14px #b9a8ff; animation: scanLine 2.2s ease-in-out infinite alternate; }
+@keyframes scanLine { to { top: calc(100% - 3px); } }
+.shutter { width: 68px; height: 68px; border-radius: 50%; border: 5px solid #fff; background: var(--grad); box-shadow: 0 0 0 3px var(--c-lav), 0 8px 20px rgba(110, 100, 190, .35); transition: transform .12s; }
+.shutter:active:not(:disabled) { transform: scale(.92); }
+.shutter:disabled { opacity: .5; }
+.remove-btn { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(20, 19, 43, .7); color: #fff; display: grid; place-items: center; }
+
+.drop { display: grid; justify-items: center; gap: 8px; padding: 44px 20px; border: 2px dashed var(--c-lav); border-radius: var(--r-md); background: var(--c-lav-soft); color: var(--c-ink); text-align: center; transition: background .2s, transform .2s; }
+.drop span { color: var(--c-muted); font-size: 14px; }
+.drop:hover, .drop--over { background: var(--c-sky-soft); transform: scale(1.01); }
+
+.loading { display: grid; justify-items: center; gap: 18px; padding: 40px 0; text-align: center; }
+.loading p { margin: 0; font: 600 22px var(--font-head); }
+.loading__thumb { position: relative; width: min(280px, 70vw); aspect-ratio: 1; border-radius: var(--r-lg); overflow: hidden; background: var(--c-lav-soft); box-shadow: var(--shadow); }
+.loading__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.loading__sweep { position: absolute; left: 0; right: 0; height: 40%; background: linear-gradient(180deg, transparent, rgba(185, 168, 255, .55), transparent); animation: sweep 1.6s ease-in-out infinite; }
+@keyframes sweep { from { top: -40%; } to { top: 100%; } }

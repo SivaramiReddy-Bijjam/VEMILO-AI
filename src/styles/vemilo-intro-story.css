@@ -1,0 +1,42 @@
+/* Welcome sequence: mascots enter together; form slides into place afterward. */
+html, body, #root { min-height: 100%; height: auto; }
+.vemilo-landing { min-height: 100svh; }
+.vemilo-content { margin-block: 0; }
+.vemilo-landing::after { bottom: 0; }
+.vemilo-handhold { position:absolute; z-index:5; left:50%; bottom:39%; transform:translateX(-50%); font-size:24px; animation:vemiloHeart .7s ease-in-out infinite alternate; pointer-events:none; }
+@keyframes vemiloHeart { to { transform:translateX(-50%) scale(1.25); } }
+.intro-phase--walking .vemilo-characters { animation:vemiloWalkIn 2.9s cubic-bezier(.15,.5,.28,1) both; }
+.intro-phase--walking .vemilo-character { animation:vemiloSteps .38s ease-in-out infinite alternate; }
+.intro-phase--walking .vemilo-character--girl { animation-delay:-.19s; }
+.intro-phase--walking .vemilo-footlight { animation:vemiloStepLight .38s ease-in-out infinite alternate; }
+.intro-phase--walking .vemilo-character--girl .vemilo-footlight { animation-delay:-.19s; }
+@keyframes vemiloWalkIn { 0% {transform:translateX(-42%) scale(.83);opacity:.92} 65% {transform:translateX(5%) scale(1.02)} 100% {transform:translateX(0) scale(1)} }
+@keyframes vemiloSteps { from {transform:translateY(0) rotate(-3deg)} to {transform:translateY(-13px) rotate(3deg)} }
+@keyframes vemiloStepLight { from {opacity:.6;transform:translateX(-50%) scale(.82)} to {opacity:1;transform:translateX(-50%) scale(1.06)} }
+.intro-phase--walking .vemilo-auth { opacity:0; transform:translateX(-20%) scale(.92); pointer-events:none; }
+.intro-phase--bringing .vemilo-auth { animation:vemiloBringForm 1.5s cubic-bezier(.18,.85,.24,1) both; }
+@keyframes vemiloBringForm { 0% {opacity:0;transform:translateX(-22%) scale(.93)} 60% {opacity:1;transform:translateX(3%) scale(1.01)} 100% {opacity:1;transform:none} }
+.intro-phase--ready .vemilo-auth { opacity:1; transform:none; }
+.vemilo-auth { transition:opacity .25s ease; }
+.vemilo-replay {white-space:nowrap}
+@media(min-width:1151px) and (min-height:720px) {
+  .vemilo-landing {height:100svh; min-height:720px; overflow:hidden;}
+  .vemilo-header {flex:0 0 auto;}
+  .vemilo-content {flex:1 1 auto; min-height:0; padding-top:45px; padding-bottom:4px;}
+  .vemilo-mascot-zone {min-height:0; height:100%; max-height:calc(100svh - 175px);}
+  .vemilo-characters {max-height:calc(100svh - 310px);}
+  .vemilo-auth .login {padding:clamp(16px,1.55vw,26px);}
+  .vemilo-auth .login__fields {gap:10px;}
+  .vemilo-auth .field__box {height:53px;}
+  .vemilo-auth .btn-primary {height:55px;}
+  .vemilo-footer {flex:0 0 auto; padding:4px 12px 9px;}
+}
+@media(max-width:720px) {
+ .intro-phase--walking .vemilo-characters {animation-name:vemiloWalkInMobile}
+ @keyframes vemiloWalkInMobile {from {transform:translateX(-25%) scale(.85);opacity:.9} to {transform:none;opacity:1}}
+ .vemilo-handhold {bottom:35%;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .intro-phase--walking .vemilo-characters,.intro-phase--walking .vemilo-character,.intro-phase--walking .vemilo-footlight,.intro-phase--bringing .vemilo-auth,.vemilo-handhold {animation:none!important;}
+ .intro-phase--walking .vemilo-auth {opacity:1;transform:none;pointer-events:auto;}
+}

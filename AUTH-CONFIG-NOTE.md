@@ -1,0 +1,1 @@
+CAPTCHA has been removed from the React UI and authentication calls. If CAPTCHA/bot protection is enabled in the Supabase dashboard, disable that setting separately; otherwise the server may still reject login and signup. Keep rate limits and other security protections enabled.

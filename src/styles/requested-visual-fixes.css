@@ -1,0 +1,51 @@
+/* Final visual corrections based on the supplied speech-bubble and leaf references. */
+.vemilo-dialogue {
+  position:relative!important;
+  width:min(300px, 90%)!important;
+  max-width:300px!important;
+  min-height:145px!important;
+  padding:24px 26px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border:3px solid #ad89ff!important;
+  border-radius:52% 48% 49% 51% / 47% 49% 51% 53%!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(234,220,255,.91))!important;
+  color:#15123f!important;
+  box-shadow:0 5px 20px #9a75d944, inset 0 1px 4px #fff!important;
+  transform:rotate(-6deg)!important;
+  text-align:center!important;
+  font-size:clamp(17px,1.6vw,22px)!important;
+  font-weight:850!important;
+  line-height:1.24!important;
+  overflow:visible!important;
+  z-index:4;
+}
+.vemilo-dialogue::after {
+  content:""!important;
+  position:absolute!important;
+  left:22%!important;
+  bottom:-19px!important;
+  width:33px!important;
+  height:33px!important;
+  background:#f3eaff!important;
+  border-right:3px solid #ad89ff!important;
+  border-bottom:3px solid #ad89ff!important;
+  border-radius:0 0 6px 0!important;
+  transform:skew(-18deg) rotate(46deg)!important;
+  box-shadow:4px 4px 8px #9a75d91c!important;
+}
+.vemilo-scan-symbol {position:relative!important;height:175px!important;isolation:isolate;filter:drop-shadow(0 0 15px #68faff88)!important;animation:vemiloLeafHover 3.5s ease-in-out infinite!important}
+.vemilo-scan-symbol::before {width:128px!important;height:128px!important;border:5px solid #73ffff!important;border-radius:25px!important;box-shadow:0 0 22px #62ffffa8!important;transform:rotate(6deg)!important}
+.vemilo-scan-symbol::after {width:108px!important;height:108px!important;border:5px solid #ffffffd9!important;border-radius:24px!important;transform:rotate(-9deg)!important;background:linear-gradient(140deg,#d9c9ff88,#8c77e466)!important;z-index:-1!important}
+.vemilo-scan-symbol .vemilo-leaf-symbol {width:84px!important;height:84px!important;fill:#7fe76d!important;stroke:#269b64!important;stroke-width:2.3px!important;filter:drop-shadow(0 0 8px #80ff9a) drop-shadow(0 6px 7px #35277766)!important;animation:vemiloLeafHover 3s ease-in-out infinite!important}
+/* Hide the whole promotional panel, including its leaf and cards, on mobile and tablet. */
+@media (max-width:1024px) {
+  .vemilo-content > .vemilo-features {display:none!important;}
+  .vemilo-dialogue {min-height:105px!important;width:min(255px,75%)!important;max-width:255px!important;padding:17px 19px!important;font-size:clamp(14px,3vw,19px)!important;}
+}
+@media (max-width:480px) {
+  .vemilo-dialogue {min-height:95px!important;width:min(215px,72%)!important;max-width:215px!important;padding:14px 15px!important;font-size:14px!important;}
+  .vemilo-dialogue::after {width:23px!important;height:23px!important;bottom:-13px!important;}
+}
+@media (prefers-reduced-motion:reduce) {.vemilo-scan-symbol,.vemilo-scan-symbol .vemilo-leaf-symbol{animation:none!important}}

@@ -1,0 +1,68 @@
+.login {
+  background: rgba(255, 255, 255, .82); backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, .9); border-radius: var(--r-lg);
+  box-shadow: var(--shadow), inset 0 1px 0 #fff; padding: 28px 26px; color: #2b2a4a;
+}
+.login__fields { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 14px; }
+.login__fields:disabled { opacity: .72; }
+.login__title { margin: 0; font: 600 28px/1.1 var(--font-head); }
+.login__sub { margin: -8px 0 4px; color: #6b6a8c; }
+.field { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+.field__box {
+  display: flex; align-items: center; gap: 10px; padding: 0 12px; height: 48px;
+  border: 1.5px solid #dcd6f7; border-radius: var(--r-md); background: #fff; color: #8a86b5;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field__box:focus-within { border-color: var(--c-lav); box-shadow: 0 0 0 4px rgba(185, 168, 255, .28); }
+.field__box input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #2b2a4a; font-weight: 600; }
+.icon-btn { border: 0; background: transparent; color: #8a86b5; display: grid; place-items: center; padding: 6px; border-radius: 10px; }
+.icon-btn:hover { background: var(--c-lav-soft); }
+.btn-primary {
+  height: 50px; border: 0; border-radius: var(--r-md); background: var(--grad); color: #1f1d3d;
+  font: 600 17px var(--font-head); display: inline-flex; gap: 8px; align-items: center; justify-content: center;
+  box-shadow: 0 10px 24px rgba(142, 160, 255, .4); transition: transform .15s, box-shadow .15s, filter .15s;
+}
+.btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(142, 160, 255, .5); }
+.btn-primary:disabled { filter: grayscale(.5) opacity(.6); cursor: not-allowed; box-shadow: none; }
+.btn-primary--auto { padding: 0 28px; }
+.login__links { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.link-btn { border: 0; background: none; padding: 4px 2px; color: #5b4fd0; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.notice { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.4; }
+.notice svg { flex: none; margin-top: 2px; }
+.notice--setup { background: var(--c-sky-soft); color: #2a5b86; }
+.notice--error { background: #fde8ee; color: var(--c-danger); }
+.notice--ok { background: #e3f6ee; color: var(--c-ok); }
+.notice code { font-size: 12px; background: rgba(255, 255, 255, .7); padding: 1px 4px; border-radius: 6px; word-break: break-all; }
+@media (max-height: 700px) { .login { padding: 20px 22px; } .login__fields { gap: 10px; } }
+
+/* Premium accessible authentication surface */
+.login { background: #ddd; border: 1px solid rgba(255,255,255,.75); border-radius: 28px; padding: 30px; box-shadow: 0 30px 85px rgba(65,43,135,.2), inset 0 2px 1px rgba(255,255,255,.9); }
+.login__title { font-size: clamp(25px, 3vw, 32px); letter-spacing: -.035em; }
+.login__sub { color: #54516b; }
+.login__eyebrow { margin: 4px 0 -7px; color: #6350c7; letter-spacing: .14em; font-size: 10px; font-weight: 800; }
+.portal-switch { display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 17px; background: rgba(255,255,255,.42); gap: 5px; }
+.portal-switch button { border: 0; background: transparent; color: #3b345a; border-radius: 13px; min-height: 42px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 800; cursor: pointer; }
+.portal-switch button.portal-switch__active { color: white; background: linear-gradient(125deg,#8567ff,#5a35d5); box-shadow: 0 5px 16px rgba(89,52,200,.25); }
+.field__box { border: 1px solid #c9c3dc; border-radius: 14px; box-shadow: 0 3px 8px rgba(41,30,80,.04); }
+.btn-primary { color: #fff; background: linear-gradient(115deg,#8961ff,#5a2bce); border-radius: 14px; }
+@media(max-width:450px){ .login { padding: 20px; } .portal-switch button { font-size: 12px; } }
+
+/* Reference-inspired accessible login form */
+.login {background:#ddd; border-radius:34px;padding:30px 30px 26px;box-shadow:0 20px 45px #584d8d33,inset 0 2px 2px #fff}
+.login__title {text-align:center;font-size:clamp(26px,3vw,34px);font-weight:800;color:#18133c}
+.login__sub {text-align:center;font-size:15px;margin:-6px 0 6px;color:#484066}
+.login__fields {gap:13px}
+.field span {color:#2d2656}
+.field__box {height:53px;border:1px solid #fff;border-radius:15px;background:#f8f8ff;box-shadow:0 4px 6px #4033661c}
+.field__box input {font-size:15px}
+.portal-switch {border-radius:20px}
+.portal-switch button {min-height:49px;font-size:14px}
+.btn-primary {height:57px;border-radius:18px;font-size:19px;cursor:pointer;box-shadow:0 9px 17px #5e3dcc55}
+.btn-primary:focus-visible,.portal-switch button:focus-visible,.link-btn:focus-visible {outline:3px solid #3d249e;outline-offset:3px}
+.login__links {justify-content:center}
+@media(max-width:720px){.login {padding:18px}.login__fields {gap:9px}.login__title {font-size:25px}}
+
+/* Human verification adapts to narrow mobile screens. */
+.vemilo-captcha { margin: 12px 0 16px; max-width: 100%; min-width: 0; }
+.vemilo-captcha__label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 8px; }
+.vemilo-captcha > div { max-width: 100%; }
